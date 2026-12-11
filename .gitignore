@@ -1,0 +1,9 @@
+venv/
+.venv/
+crop/
+__pycache__/
+*.py[cod]
+dataset/
+plantvillage dataset/
+.DS_Store
+~$*.pptx

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlantVillage Crop Disease Identification</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">PLANTVILLAGE · PYTORCH · MOBILENETV2</p>
+      <h1>Crop Leaf Disease Identification</h1>
+      <p class="subtitle">
+        Upload a crop leaf image to identify its PlantVillage disease or healthy class.
+      </p>
+    </header>
+
+    <section class="panel">
+      <form method="post" enctype="multipart/form-data">
+        <label for="leaf_image">Choose a leaf image</label>
+        <input id="leaf_image" name="leaf_image" type="file"
+               accept=".jpg,.jpeg,.png,.webp" required>
+        <button type="submit">Analyze leaf</button>
+      </form>
+
+      {% if error %}
+      <p class="error">{{ error }}</p>
+      {% endif %}
+
+      {% if prediction %}
+      <div class="result">
+        <p class="eyebrow">MODEL PREDICTION</p>
+        <h2>{{ prediction.label }}</h2>
+        <p>Confidence: <strong>{{ "%.2f"|format(prediction.confidence) }}%</strong></p>
+
+        <div class="scores">
+          {% for score in prediction.scores %}
+          <div class="score-row">
+            <span>{{ score.name }}</span>
+            <strong>{{ "%.2f"|format(score.score) }}%</strong>
+          </div>
+          {% endfor %}
+        </div>
+
+        <p class="disclaimer">
+          Educational result only. This model is not a substitute for expert plant
+          pathology advice.
+        </p>
+      </div>
+      {% endif %}
+    </section>
+
+    <footer>PyTorch · Torchvision MobileNetV2 · Flask</footer>
+  </main>
+</body>
+</html>
