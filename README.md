@@ -557,8 +557,4 @@ This initializes MobileNetV2 without ImageNet weights.
 
 ---
 
-## 15. License and Usage
 
-This project is intended for educational and research purposes. PlantVillage
-data and pretrained model weights may have separate licensing requirements.
-Review their respective terms before commercial use.
